@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PlusGRE - GRE练习与模考系统</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="PlusGRE首页">
+        <span class="brand-mark">P<span>+</span></span>
+        <span class="brand-name">GRE</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a class="active" href="#home">首页</a>
+        <a href="#practice">刷题</a>
+        <a href="#mock">自适应模考</a>
+        <a href="#words">背单词</a>
+        <a href="#records">学习记录</a>
+      </nav>
+      <button class="login-button" type="button">
+        <span class="login-icon" aria-hidden="true"></span>
+        登录/注册
+      </button>
+    </header>
+
+    <main id="home" class="page-shell">
+      <section class="content-grid" aria-label="首页总览">
+        <div class="left-column">
+          <section class="hero-panel" aria-label="最新题库介绍">
+            <img src="assets/gre-dashboard-hero.png" alt="GRE学习系统仪表盘预览" />
+            <div class="hero-copy">
+              <p class="update-line">最新题库已更新至 2026年5月</p>
+              <h1>GRE<br />全真题刷题模考系统</h1>
+              <div class="hero-checks" aria-label="系统能力">
+                <span>全真刷题</span>
+                <span>自适应模考</span>
+                <span>高频词库</span>
+                <span>错题解析</span>
+              </div>
+              <button class="primary-cta" type="button" data-open="practice">开始练习</button>
+            </div>
+            <div class="slide-dots" aria-hidden="true">
+              <span></span><span class="active"></span><span></span>
+            </div>
+          </section>
+
+          <section class="search-panel" id="practice" aria-label="GRE备考搜题">
+            <h2>GRE备考搜题利器 | 真题一键查</h2>
+            <form class="search-box" id="question-search">
+              <input type="search" placeholder="请输入关键词、题号或知识点" aria-label="搜索题目" />
+              <button type="submit">搜索</button>
+            </form>
+            <p class="search-result" id="search-result" aria-live="polite"></p>
+          </section>
+
+          <section class="feature-grid" aria-label="核心功能">
+            <article class="feature-card" data-module="practice">
+              <div>
+                <h3>全真题刷题</h3>
+                <p>覆盖填空、阅读、数学与写作，按难度、题型、知识点快速组卷。</p>
+              </div>
+              <span class="feature-icon book" aria-hidden="true"></span>
+            </article>
+            <article class="feature-card" id="mock" data-module="mock">
+              <div>
+                <h3>全真题模考</h3>
+                <p>还原考试节奏，自动计时、分段提交，并生成能力雷达图。</p>
+              </div>
+              <span class="feature-icon laptop" aria-hidden="true"></span>
+            </article>
+            <article class="feature-card" id="words" data-module="words">
+              <div>
+                <h3>必背单词</h3>
+                <p>按遗忘曲线安排复习，支持同反义词、例句和错词回收。</p>
+              </div>
+              <span class="feature-icon cards" aria-hidden="true"></span>
+            </article>
+            <article class="feature-card" id="records" data-module="records">
+              <div>
+                <h3>学习记录</h3>
+                <p>记录正确率、用时、连续学习天数，让备考进度一眼清楚。</p>
+              </div>
+              <span class="feature-icon chart" aria-hidden="true"></span>
+            </article>
+          </section>
+
+          <section class="practice-console" aria-label="练习控制台">
+            <div class="console-header">
+              <h2>今日推荐练习</h2>
+              <span>目标 45 分钟</span>
+            </div>
+            <div class="task-list">
+              <button type="button" data-task="填空专项 18题">
+                <strong>填空专项</strong>
+                <span>18题 · 中高难 · 预计22分钟</span>
+              </button>
+              <button type="button" data-task="阅读长篇 3篇">
+                <strong>阅读长篇</strong>
+                <span>3篇 · 主旨/推断 · 预计28分钟</span>
+              </button>
+              <button type="button" data-task="数学易错 24题">
+                <strong>数学易错</strong>
+                <span>24题 · 代数/几何 · 预计35分钟</span>
+              </button>
+            </div>
+            <p id="task-status" aria-live="polite">选择一个练习模块开始。</p>
+          </section>
+        </div>
+
+        <aside class="right-column" aria-label="学习侧栏">
+          <section class="calendar-card" aria-label="签到日历">
+            <div class="month-switcher">
+              <button type="button" aria-label="上个月">‹</button>
+              <strong>5月签到打卡</strong>
+              <button type="button" aria-label="下个月">›</button>
+            </div>
+            <div class="weekdays" aria-hidden="true">
+              <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+            </div>
+            <div class="calendar-grid" id="calendar-grid"></div>
+            <button class="checkin-button" id="checkin-button" type="button">立即打卡</button>
+            <p id="checkin-text">已学习 1 天</p>
+          </section>
+
+          <section class="ranking-card" aria-label="排行榜">
+            <div class="ranking-title">
+              <h2>排行榜</h2>
+              <span>学习时长排名</span>
+            </div>
+            <ol class="ranking-list">
+              <li><span class="rank top">01</span><strong>Verbal冲330</strong><em>105.8h</em></li>
+              <li><span class="rank top">02</span><strong>Quant满分中</strong><em>98.7h</em></li>
+              <li><span class="rank top">03</span><strong>三周提分</strong><em>87.5h</em></li>
+              <li><span class="rank">4</span><strong>阅读不迷路</strong><em>77.3h</em></li>
+              <li><span class="rank">5</span><strong>坚持背词</strong><em>72.7h</em></li>
+              <li><span class="rank">6</span><strong>每日模考</strong><em>63.6h</em></li>
+            </ol>
+          </section>
+
+          <section class="stats-card" aria-label="学习数据">
+            <h2>我的进度</h2>
+            <div class="stat-row">
+              <span>本周正确率</span>
+              <strong>76%</strong>
+            </div>
+            <div class="progress"><span style="width: 76%"></span></div>
+            <div class="stat-row">
+              <span>词汇掌握</span>
+              <strong>1,248</strong>
+            </div>
+            <div class="progress accent"><span style="width: 58%"></span></div>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
